@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:text="记录此刻" android:textSize="28sp" android:textStyle="bold" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/editor_time" android:paddingTop="8dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/title" android:hint="笔记标题" android:inputType="textCapSentences" android:maxLines="2" android:textSize="22sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="笔记分类" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <Spinner android:id="@+id/editor_category" android:layout_width="match_parent" android:layout_height="48dp" />
+    <EditText android:id="@+id/content" android:hint="写下你的想法……" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="10" android:textSize="17sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <Button android:id="@+id/save" android:text="保存笔记" android:layout_width="match_parent" android:layout_height="52dp" />
+    <Button android:id="@+id/delete" android:text="删除笔记" android:layout_width="match_parent" android:layout_height="48dp" />
+</LinearLayout>
+</ScrollView>

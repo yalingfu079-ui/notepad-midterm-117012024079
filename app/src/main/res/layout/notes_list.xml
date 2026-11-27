@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:text="拾光 / NOTEPAD" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="我的记事本" android:textSize="30sp" android:textStyle="bold" android:paddingTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="把想法留下，让生活有迹可循。" android:paddingTop="6dp" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <SearchView android:id="@+id/search" android:queryHint="搜索标题或内容" android:iconifiedByDefault="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Spinner android:id="@+id/category_filter" android:contentDescription="分类筛选" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
+        <Button android:id="@+id/sort" android:text="排序" android:layout_width="wrap_content" android:layout_height="48dp" />
+        <Button android:id="@+id/theme" android:text="主题" android:layout_width="wrap_content" android:layout_height="48dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/count" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@+id/list" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/empty" android:text="还没有笔记
+点击下方按钮，记录第一个想法。" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <Button android:id="@+id/add" android:text="＋ 新建笔记" android:layout_width="match_parent" android:layout_height="52dp" />
+</LinearLayout>

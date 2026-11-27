@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="拾光记事本" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true">
+        <provider android:name=".NotePadProvider" android:authorities="com.example.android.notepad.provider" android:exported="false" />
+        <activity android:name=".NoteEditor" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".NotesList" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>
