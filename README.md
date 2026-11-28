@@ -37,11 +37,39 @@ flowchart LR
     T --> H[SharedPreferences]
 ```
 
-### 页面截图状态
+### 真实运行截图
 
-目前按此前约定暂缓模拟器截图。尚无真实运行截图，也尚未执行设备上的 UI 验收；不能以流程图代替评分细则要求的页面截图。
+设备：Pixel 9a Android 模拟器，API 37。以下均为真实运行页面；用户提供的标题搜索图已裁去模拟器工具栏，其余主图由设备直接抓屏。
 
-需补充：列表时间戳、标题搜索、正文搜索、浅色与深色主题、分类筛选、排序菜单、编辑页面。具体操作和建议文件名见 [运行验收与截图清单](docs/ACCEPTANCE.md)。
+| 笔记列表与时间戳 | 标题搜索 |
+| --- | --- |
+| <img src="screenshots/01-list-light.png" width="300" alt="浅色列表、三条笔记与修改时间" /> | <img src="screenshots/user/02-user.png" width="300" alt="搜索周末，匹配周末计划" /> |
+
+标题搜索输入“周末”后只显示“周末计划”；列表显示每条笔记的修改时间与分类。
+
+| 正文搜索 | 分类筛选 |
+| --- | --- |
+| <img src="screenshots/03-search-content.png" width="300" alt="搜索 SQLite，匹配标题不含关键词的笔记" /> | <img src="screenshots/04-category.png" width="300" alt="分类下拉选择学习，只显示学习类笔记" /> |
+
+“SQLite”仅在正文中出现，能够匹配“移动软件开发”；分类图通过分类下拉框选择“学习”，与输入“学习”进行全文搜索是不同的操作。搜索与分类还能组合使用。
+
+| 编辑与分类保存 | 排序菜单 |
+| --- | --- |
+| <img src="screenshots/05-editor.png" width="300" alt="标题、正文、分类及创建和修改时间" /> | <img src="screenshots/06-sort-menu.png" width="300" alt="修改时间、创建时间与标题三种排序选项" /> |
+
+编辑保存后更新修改时间并保留创建时间。排序菜单提供三种顺序，实际结果见下方对比。
+
+| 创建时间优先 | 修改时间优先 | 标题升序 |
+| --- | --- | --- |
+| <img src="screenshots/10-sort-created.png" width="240" alt="创建时间最新优先" /> | <img src="screenshots/11-sort-modified.png" width="240" alt="修改时间最新优先" /> | <img src="screenshots/12-sort-title.png" width="240" alt="按设备本地化规则进行标题升序排序" /> |
+
+“移动软件开发”创建较早、修改较晚，因此切换创建时间和修改时间排序时位置变化。标题排序使用设备本地化排序规则，排序设置在退出重开后保留。
+
+| 主题选择 | 深色主题 |
+| --- | --- |
+| <img src="screenshots/07-theme-menu.png" width="300" alt="浅色与深色主题选择" /> | <img src="screenshots/08-list-dark.png" width="300" alt="深色列表及清晰的状态栏文字" /> |
+
+深浅主题应用于列表和编辑页面，重启后仍保留。另附 [组合搜索无结果页面](screenshots/09-no-results.png) 与 [用户提供的八张截图说明](docs/SCREENSHOTS.md)。
 
 ## 技术实现
 
@@ -58,7 +86,7 @@ flowchart LR
 需要 JDK 17 或更新版本、Android SDK Platform 35。工程使用 Gradle 9.6.0、Android Gradle Plugin 9.4.0；当前本机使用 Android Studio 自带 JBR。
 
 1. Android Studio 打开本仓库根目录并同步。
-2. 配置本机 SDK：创建不提交 Git 的 `local.properties`，例如 `sdk.dir=D:/Android/Sdk`。
+2. 配置本机 SDK：创建不提交 Git 的 `local.properties`，例如 `sdk.dir=D\:/Android/Sdk`。
 3. Windows 运行 `gradlew.bat assembleDebug`，macOS／Linux 运行 `./gradlew assembleDebug`。
 4. 产物：`app/build/outputs/apk/debug/app-debug.apk`。
 5. 连接设备后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
@@ -67,11 +95,11 @@ flowchart LR
 
 ## 验证与评分
 
-本机 `assembleDebug` 已通过，APK 已生成。因网络与缓存限制，本次使用本机 SDK 的 AAPT2 完成构建；细节见 [验证记录](docs/VERIFICATION.md)。设备运行、截图和 Android Lint 均不能宣称已经通过。
+本机 `assembleDebug` 与 `lintDebug` 已通过，Lint 为 **0 错误、2 条版本更新提示**。在 Pixel 9a API 37 模拟器上完成 24 项运行检查，列表、搜索、分类、排序、主题、增删改和重启持久化均有记录；细节见 [验证记录](docs/VERIFICATION.md) 与 [机器可读运行结果](docs/runtime-results.json)。
 
 评分细则的可计分总上限是 **20 分**：时间戳 5、搜索 5、扩展功能总计最多 8、README 2。三项扩展提供冗余，不能把每项各 4 分无限相加；评分文档的扩展行重复不应再次累计。
 
-逐项代码证据与待验证项见 [评分核验表](docs/SCORING.md)。当前已覆盖全部功能要求，README 尚缺真实页面截图，因此不能保证文档项满分，也不能将 20 分视为已获得成绩。实际成绩由评阅人结合运行结果与代码质量决定。
+逐项源码、运行和截图证据见 [评分核验表](docs/SCORING.md)。全部计分要求已有对应实现及证据，README 已补齐真实截图，具备争取 20 分的提交材料。自查不等于正式成绩，实际分数由评阅人按功能质量、代码规范与 UI 友好程度确定。
 
 ## 来源与许可
 

@@ -26,9 +26,9 @@ public class NoteEditor extends Activity {
                 if (c == null || !c.moveToFirst()) { Toast.makeText(this, "笔记已不存在", Toast.LENGTH_SHORT).show(); finish(); return; }
                 originalTitle=c.getString(0); originalContent=c.getString(1);
                 for (int i=0;i<NoteUi.CATEGORIES.length;i++) if (NoteUi.CATEGORIES[i].equals(c.getString(2))) originalCategory=i;
-                ((TextView)findViewById(R.id.editor_time)).setText("创建：" + NoteUi.time(c.getLong(3)) + "\n修改：" + NoteUi.time(c.getLong(4)));
+                ((TextView)findViewById(R.id.editor_time)).setText(getString(R.string.editor_dates, NoteUi.time(c.getLong(3)), NoteUi.time(c.getLong(4))));
             }
-        } else { ((TextView)findViewById(R.id.editor_time)).setText("新笔记 · 保存后记录时间"); }
+        } else { ((TextView)findViewById(R.id.editor_time)).setText(R.string.new_note_time); }
         title.setText(originalTitle); content.setText(originalContent); category.setSelection(originalCategory);
         findViewById(R.id.delete).setVisibility(uri == null ? View.GONE : View.VISIBLE);
         findViewById(R.id.save).setOnClickListener(v -> save());

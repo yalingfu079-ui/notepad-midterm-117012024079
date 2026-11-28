@@ -1,0 +1,22 @@
+<resources>
+  <string name="app_name">拾光记事本</string>
+  <string name="brand">拾光 / NOTEPAD</string>
+  <string name="list_title">我的记事本</string>
+  <string name="list_subtitle">把想法留下，让生活有迹可循。</string>
+  <string name="search_hint">搜索标题或内容</string>
+  <string name="category_filter">分类筛选</string>
+  <string name="sort">排序</string>
+  <string name="theme">主题</string>
+  <string name="new_note">＋ 新建笔记</string>
+  <string name="empty_notes">还没有笔记\n点击下方按钮，记录第一个想法。</string>
+  <string name="editor_heading">记录此刻</string>
+  <string name="title_hint">笔记标题</string>
+  <string name="category_label">笔记分类</string>
+  <string name="content_hint">写下你的想法……</string>
+  <string name="save_note">保存笔记</string>
+  <string name="delete_note">删除笔记</string>
+  <string name="note_meta">%1$s · 修改于 %2$s</string>
+  <string name="note_count">%1$d 条笔记 · %2$s</string>
+  <string name="editor_dates">创建：%1$s\n修改：%2$s</string>
+  <string name="new_note_time">新笔记 · 保存后记录时间</string>
+</resources>

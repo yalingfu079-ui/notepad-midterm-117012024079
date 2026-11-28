@@ -1,0 +1,125 @@
+{
+  "device": "Pixel 9a emulator, API 37",
+  "tests": [
+    {
+      "test": "User-created notes persisted in SQLite",
+      "result": "PASS",
+      "detail": "[(1, '移动软件开发', '学习'), (2, '周末计划', '生活'), (3, '实验提交提醒', '工作')]"
+    },
+    {
+      "test": "Notes survive process restart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Body-only search",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Category filter",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Search AND category",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Body search in other category",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Creation time ordering",
+      "result": "PASS",
+      "detail": "['实验提交提醒', '周末计划', '移动软件开发']"
+    },
+    {
+      "test": "Modification time ordering",
+      "result": "PASS",
+      "detail": "['移动软件开发', '实验提交提醒', '周末计划']"
+    },
+    {
+      "test": "Title sort contains all notes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Sort persists after restart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Empty note rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "New note saved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Literal percent and underscore search",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Quote search is safe",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Edit preserves created and updates modified",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Edited category persisted",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Delete cancellation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Confirmed deletion",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Theme persists after restart",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Original user notes unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Final APK retains original notes",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Final APK body search",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Final APK category filter",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Final APK theme retained",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

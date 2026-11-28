@@ -41,7 +41,7 @@ public class NotesList extends Activity {
                 NoteRow row = rows.get(i);
                 ((TextView)view.findViewById(R.id.row_title)).setText(row.title);
                 ((TextView)view.findViewById(R.id.row_preview)).setText(row.content);
-                ((TextView)view.findViewById(R.id.row_meta)).setText(row.category + " · 修改于 " + NoteUi.time(row.modified));
+                ((TextView)view.findViewById(R.id.row_meta)).setText(getString(R.string.note_meta, row.category, NoteUi.time(row.modified)));
                 return view;
             }
         };
@@ -57,19 +57,25 @@ public class NotesList extends Activity {
             public void onNothingSelected(AdapterView<?> p) {}
         });
         findViewById(R.id.add).setOnClickListener(v -> startActivity(new Intent(this, NoteEditor.class)));
-        findViewById(R.id.sort).setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("笔记排序")
+        findViewById(R.id.sort).setOnClickListener(v -> { hideKeyboard(); new AlertDialog.Builder(this).setTitle("笔记排序")
             .setSingleChoiceItems(NoteUi.SORT_LABELS, sort, (dialog, which) -> {
                 sort = which; NoteUi.prefs(this).edit().putInt("sort", sort).apply(); dialog.dismiss(); refresh();
-            }).setNegativeButton("取消", null).show());
-        findViewById(R.id.theme).setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("选择主题")
+            }).setNegativeButton("取消", null).show(); });
+        findViewById(R.id.theme).setOnClickListener(v -> { hideKeyboard(); new AlertDialog.Builder(this).setTitle("选择主题")
             .setSingleChoiceItems(new String[]{"浅色 · 清新绿", "深色 · 夜间"}, NoteUi.prefs(this).getBoolean("dark", false) ? 1 : 0,
             (dialog, which) -> { NoteUi.prefs(this).edit().putBoolean("dark", which == 1).apply(); dialog.dismiss(); recreate(); })
-            .setNegativeButton("取消", null).show());
+            .setNegativeButton("取消", null).show(); });
         if (state != null) {
             category.setSelection(state.getInt("category", 0));
             search.setQuery(state.getString("query", ""), false);
         }
         search.clearFocus();
+    }
+    private void hideKeyboard() {
+        search.clearFocus();
+        android.view.inputmethod.InputMethodManager keyboard =
+            (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (keyboard != null) keyboard.hideSoftInputFromWindow(search.getWindowToken(), 0);
     }
     @Override protected void onResume() { super.onResume(); refresh(); }
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -93,7 +99,7 @@ public class NotesList extends Activity {
             if (c != null) while (c.moveToNext()) rows.add(new NoteRow(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4)));
         }
         adapter.notifyDataSetChanged();
-        count.setText(rows.size() + " 条笔记 · " + NoteUi.SORT_LABELS[sort]);
+        count.setText(getString(R.string.note_count, rows.size(), NoteUi.SORT_LABELS[sort]));
         empty.setText(keyword.isEmpty() && category.getSelectedItemPosition() == 0 ? "还没有笔记\n点击下方按钮，记录第一个想法。" : "没有匹配的笔记\n试试其他关键词或分类。");
     }
     private static class NoteRow {
