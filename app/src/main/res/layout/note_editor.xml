@@ -1,12 +1,12 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:layout_width="match_parent" android:layout_height="match_parent">
-<LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <TextView android:text="@string/editor_heading" android:textSize="28sp" android:textStyle="bold" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/editor_time" android:paddingTop="8dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <EditText android:importantForAutofill="no" android:id="@+id/title" android:hint="@string/title_hint" android:inputType="textCapSentences" android:maxLines="2" android:textSize="22sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:text="@string/category_label" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:text="@string/editor_heading" android:textSize="28sp" android:textStyle="bold" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteText" />
+    <TextView android:id="@+id/editor_time" android:paddingTop="8dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
+    <EditText android:importantForAutofill="no" android:id="@+id/title" android:hint="@string/title_hint" android:inputType="textCapSentences" android:maxLines="2" android:textSize="22sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteText" />
+    <TextView android:text="@string/category_label" android:paddingTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
     <Spinner android:id="@+id/editor_category" android:layout_width="match_parent" android:layout_height="48dp" />
-    <EditText android:importantForAutofill="no" android:id="@+id/content" android:hint="@string/content_hint" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="10" android:textSize="17sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <Button android:id="@+id/save" android:text="@string/save_note" android:layout_width="match_parent" android:layout_height="52dp" />
-    <Button android:id="@+id/delete" android:text="@string/delete_note" android:layout_width="match_parent" android:layout_height="48dp" />
-</LinearLayout>
+    <EditText android:importantForAutofill="no" android:id="@+id/content" android:hint="@string/content_hint" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="10" android:textSize="17sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteText" />
+    <Button android:id="@+id/save" android:text="@string/save_note" android:layout_width="match_parent" android:layout_height="52dp" android:textColor="?attr/noteOnAccent" android:background="@drawable/button_primary" android:textAllCaps="false" android:layout_marginTop="8dp" android:textStyle="bold" />
+    <Button android:id="@+id/delete" android:text="@string/delete_note" android:layout_width="match_parent" android:layout_height="48dp" android:textColor="?attr/noteDanger" android:background="@drawable/button_secondary" android:textAllCaps="false" android:layout_marginTop="8dp" />
+  </LinearLayout>
 </ScrollView>

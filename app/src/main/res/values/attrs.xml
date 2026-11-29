@@ -1,0 +1,1 @@
+<resources><attr name="notePage" format="color" /><attr name="noteCard" format="color" /><attr name="noteText" format="color" /><attr name="noteSecondary" format="color" /><attr name="noteAccent" format="color" /><attr name="noteOnAccent" format="color" /><attr name="noteDanger" format="color" /></resources>

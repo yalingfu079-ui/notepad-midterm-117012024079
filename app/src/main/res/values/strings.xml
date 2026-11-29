@@ -19,4 +19,6 @@
   <string name="note_count">%1$d 条笔记 · %2$s</string>
   <string name="editor_dates">创建：%1$s\n修改：%2$s</string>
   <string name="new_note_time">新笔记 · 保存后记录时间</string>
+  <string name="note_saved">笔记已保存</string>
+  <string name="save_failed">保存失败，内容已保留，请重试</string>
 </resources>

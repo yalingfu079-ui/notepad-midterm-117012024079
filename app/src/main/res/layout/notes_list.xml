@@ -1,17 +1,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="match_parent">
-    <TextView android:text="@string/brand" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:text="@string/list_title" android:textSize="30sp" android:textStyle="bold" android:paddingTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:text="@string/list_subtitle" android:paddingTop="6dp" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <SearchView android:id="@+id/search" android:queryHint="@string/search_hint" android:iconifiedByDefault="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <Spinner android:id="@+id/category_filter" android:contentDescription="@string/category_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
-        <Button android:id="@+id/sort" android:text="@string/sort" android:layout_width="wrap_content" android:layout_height="48dp" />
-        <Button android:id="@+id/theme" android:text="@string/theme" android:layout_width="wrap_content" android:layout_height="48dp" />
-    </LinearLayout>
-    <TextView android:id="@+id/count" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <ListView android:id="@+id/list" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:layout_width="match_parent" android:layout_height="match_parent" />
-        <TextView android:id="@+id/empty" android:text="@string/empty_notes" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" />
-    </FrameLayout>
-    <Button android:id="@+id/add" android:text="@string/new_note" android:layout_width="match_parent" android:layout_height="52dp" />
+  <TextView android:text="@string/brand" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
+  <TextView android:text="@string/list_title" android:textSize="30sp" android:textStyle="bold" android:paddingTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteText" />
+  <TextView android:text="@string/list_subtitle" android:paddingTop="6dp" android:paddingBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
+  <SearchView android:id="@+id/search" android:queryHint="@string/search_hint" android:iconifiedByDefault="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/note_card" />
+  <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <Spinner android:id="@+id/category_filter" android:contentDescription="@string/category_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
+    <Button android:id="@+id/sort" android:text="@string/sort" android:layout_width="wrap_content" android:layout_height="48dp" android:textColor="?attr/noteText" android:background="@drawable/button_secondary" android:textAllCaps="false" android:layout_marginTop="8dp" android:layout_marginStart="8dp" />
+    <Button android:id="@+id/theme" android:text="@string/theme" android:layout_width="wrap_content" android:layout_height="48dp" android:textColor="?attr/noteText" android:background="@drawable/button_secondary" android:textAllCaps="false" android:layout_marginTop="8dp" android:layout_marginStart="8dp" />
+  </LinearLayout>
+  <TextView android:id="@+id/count" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
+  <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <ListView android:id="@+id/list" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <TextView android:id="@+id/empty" android:text="@string/empty_notes" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:textColor="?attr/noteSecondary" />
+  </FrameLayout>
+  <Button android:id="@+id/add" android:text="@string/new_note" android:layout_width="match_parent" android:layout_height="52dp" android:textColor="?attr/noteOnAccent" android:background="@drawable/button_primary" android:textAllCaps="false" android:layout_marginTop="8dp" android:textStyle="bold" />
 </LinearLayout>

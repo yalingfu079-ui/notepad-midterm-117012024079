@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.database.Cursor;
+import android.database.SQLException;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -44,9 +45,22 @@ public class NoteEditor extends Activity {
         ContentValues values=new ContentValues();
         values.put("title",t); values.put("note",body); values.put("category",category.getSelectedItem().toString());
         values.put("modified",System.currentTimeMillis());
-        if (uri == null) uri=getContentResolver().insert(NotePad.Notes.CONTENT_URI,values);
-        else getContentResolver().update(uri,values,null,null);
-        Toast.makeText(this,"笔记已保存",Toast.LENGTH_SHORT).show(); finish();
+        try {
+            if (uri == null) {
+                Uri saved = getContentResolver().insert(NotePad.Notes.CONTENT_URI, values);
+                if (saved == null) { showSaveError(); return; }
+                uri = saved;
+            } else if (getContentResolver().update(uri, values, null, null) != 1) {
+                showSaveError(); return;
+            }
+            Toast.makeText(this, R.string.note_saved, Toast.LENGTH_SHORT).show();
+            finish();
+        } catch (SQLException error) {
+            showSaveError();
+        }
+    }
+    private void showSaveError() {
+        Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
     }
     @Override public void onBackPressed() {
         boolean dirty=!originalTitle.equals(title.getText().toString()) || !originalContent.equals(content.getText().toString()) || originalCategory!=category.getSelectedItemPosition();

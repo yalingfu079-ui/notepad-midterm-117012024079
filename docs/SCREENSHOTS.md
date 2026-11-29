@@ -18,5 +18,6 @@ README 使用模拟器页面截图展示各项功能。`screenshots/` 存放直�
 | `10-sort-created.png` | 创建时间排序 |
 | `11-sort-modified.png` | 修改时间排序 |
 | `12-sort-title.png` | 标题排序 |
+| `13-landscape.png` | 横屏列表及搜索、分类 |
 
 早期截图 `user/04-user.png` 展示的是搜索关键词“学习”。分类筛选对应 `04-category.png`，操作位置在分类下拉框。

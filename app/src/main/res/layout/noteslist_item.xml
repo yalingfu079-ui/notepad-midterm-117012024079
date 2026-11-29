@@ -1,5 +1,5 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="16dp" android:background="?android:attr/colorBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <TextView android:id="@+id/row_title" android:textSize="19sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/row_preview" android:textSize="14sp" android:maxLines="2" android:ellipsize="end" android:paddingTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/row_meta" android:textSize="12sp" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="16dp" android:background="@drawable/note_card" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <TextView android:id="@+id/row_title" android:textSize="19sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteText" />
+  <TextView android:id="@+id/row_preview" android:textSize="14sp" android:maxLines="2" android:ellipsize="end" android:paddingTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
+  <TextView android:id="@+id/row_meta" android:textSize="13sp" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/noteSecondary" />
 </LinearLayout>

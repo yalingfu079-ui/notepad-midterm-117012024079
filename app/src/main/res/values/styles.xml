@@ -1,10 +1,36 @@
 <resources>
-    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item><item name="android:colorAccent">#426B54</item>
-        <item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">#F4F6F1</item><item name="android:navigationBarColor">#F4F6F1</item>
-    </style>
-    <style name="DarkTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:colorAccent">#A4C8AE</item><item name="android:statusBarColor">#18231D</item><item name="android:navigationBarColor">#18231D</item>
-    </style>
+  <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <item name="notePage">#F3F6F2</item>
+    <item name="noteCard">#FFFFFF</item>
+    <item name="noteText">#23382E</item>
+    <item name="noteSecondary">#596B60</item>
+    <item name="noteAccent">#426B54</item>
+    <item name="noteOnAccent">#FFFFFF</item>
+    <item name="noteDanger">#AD3B36</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:colorAccent">#426B54</item>
+    <item name="android:textColorPrimary">#23382E</item>
+    <item name="android:textColorSecondary">#596B60</item>
+    <item name="android:windowBackground">#F3F6F2</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#F3F6F2</item>
+    <item name="android:navigationBarColor">#F3F6F2</item>
+  </style>
+  <style name="DarkTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="notePage">#18231D</item>
+    <item name="noteCard">#25382D</item>
+    <item name="noteText">#EDF3ED</item>
+    <item name="noteSecondary">#B6C9BC</item>
+    <item name="noteAccent">#A4C8AE</item>
+    <item name="noteOnAccent">#14281B</item>
+    <item name="noteDanger">#F0A7A1</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:colorAccent">#A4C8AE</item>
+    <item name="android:textColorPrimary">#EDF3ED</item>
+    <item name="android:textColorSecondary">#B6C9BC</item>
+    <item name="android:windowBackground">#18231D</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:statusBarColor">#18231D</item>
+    <item name="android:navigationBarColor">#18231D</item>
+  </style>
 </resources>

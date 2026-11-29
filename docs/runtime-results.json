@@ -102,22 +102,27 @@
       "detail": ""
     },
     {
-      "test": "Final APK retains original notes",
+      "test": "Landscape keeps search and category",
       "result": "PASS",
       "detail": ""
     },
     {
-      "test": "Final APK body search",
+      "test": "Portrait restored with query state",
       "result": "PASS",
       "detail": ""
     },
     {
-      "test": "Final APK category filter",
+      "test": "Draft survives rotation",
       "result": "PASS",
       "detail": ""
     },
     {
-      "test": "Final APK theme retained",
+      "test": "Continue editing preserves draft",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Discard does not save draft",
       "result": "PASS",
       "detail": ""
     }

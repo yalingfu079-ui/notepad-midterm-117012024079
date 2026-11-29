@@ -205,9 +205,9 @@ public class NotePadProvider extends ContentProvider implements PipeDataWriter<C
        /**
         *
         * Demonstrates that the provider must consider what happens when the
-        * underlying datastore is changed. In this sample, the database is upgraded the database
-        * by destroying the existing data.
-        * A real application should upgrade the database in place.
+        * underlying datastore is changed. The database is upgraded in place.
+        * Existing notes and timestamps are retained.
+        * New fields are added using ALTER TABLE.
         */
        @Override
        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
