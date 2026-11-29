@@ -1,58 +1,46 @@
-# 最终构建与运行验收记录
+# 测试记录
 
-本次验收使用 Pixel 9a Android 模拟器（API 37），用户提供截图拍摄于 2026-11-28。最终版 APK 已在同一模拟器覆盖安装并复查页面，保留原有笔记。
+## 测试环境
 
-## 构建与静态检查
+- 模拟器：Pixel 9a，API 37
+- 编译 SDK：35
+- Gradle：9.6.0
+- Android Gradle Plugin：9.4.0
+- Java 环境：Android Studio 自带 JBR
 
-Android Studio JBR、Gradle 9.6.0、AGP 9.4.0、compileSdk 35。`assembleDebug` 和 `lintDebug` 均成功。Lint 最终为 **0 errors, 2 warnings**，两条均为 Gradle／compileSdk 有更新版本可用的提示，保持课程构建版本，不将其当作功能错误。
+`assembleDebug`、`lintDebug` 均运行成功。Lint 结果为 0 个错误、2 条版本更新提示，报告见 [lint-results-debug.txt](lint-results-debug.txt)。
 
-修复了 local.properties 的 Windows 冒号转义、界面硬编码文字、setText 拼接、缺少应用图标、笔记编辑框 autofill 提示、深色状态栏文字颜色和菜单键盘遮挡。保留经典 NotePad targetSdk 28；当前阶段不用于应用商店上架。
+## 功能测试
 
-本机网络与缓存环境下的构建命令：
+| 测试内容 | 操作与结果 |
+| --- | --- |
+| 数据保存 | 新建后退出重开，笔记仍存在；覆盖安装后数据保留 |
+| 时间戳 | 修改保存后修改时间增加，创建时间不变 |
+| 标题搜索 | 输入“周末”，显示“周末计划” |
+| 正文搜索 | 输入“SQLite”或“GitHub”，显示正文匹配的笔记 |
+| 特殊字符 | 搜索百分号、下划线和单引号，匹配正确，无查询错误 |
+| 分类筛选 | 选择学习分类，只显示学习类笔记；编辑分类后保存生效 |
+| 搜索与分类 | 两个条件同时生效；没有匹配项时显示提示 |
+| 时间排序 | 创建时间和修改时间排序与数据库记录一致 |
+| 标题排序 | 切换后按设备本地化规则排列，笔记数量不变 |
+| 排序保存 | 重新打开应用，仍使用上次选择的排序 |
+| 主题保存 | 切换深浅主题，重新打开应用后设置保留 |
+| 空笔记 | 标题和正文均为空时拦截保存 |
+| 编辑笔记 | 标题、正文、分类可保存并在列表中显示 |
+| 删除笔记 | 取消确认后笔记保留；确认删除后笔记移除 |
+
+测试时使用单独的测试笔记验证新增、修改和删除，完成后清理。原有三条示例笔记保持不变。24 项检查的原始结果保存在 [runtime-results.json](runtime-results.json)，其中包括覆盖安装后的复查。
+
+## 构建说明
+
+本机使用临时 Maven 缓存和 SDK 自带 AAPT2 完成构建：
 
 ```powershell
 gradlew.bat assembleDebug lintDebug --offline -I D:/Android/Gradle/midterm-local.init.gradle -Pandroid.aapt2FromMavenOverride=D:/Android/Sdk/build-tools/35.0.0/aapt2.exe
 ```
 
-本机 init script 只注入临时 Maven 缓存，不在提交源码中。普通联网环境按 README 使用 Wrapper 构建。最终 Lint 文本报告保存为 `docs/lint-results-debug.txt`。
+其他电脑联网后可按 README 使用 Gradle Wrapper 构建，无需上述本机缓存配置。`local.properties`、APK 和构建目录不提交到仓库。
 
-## 模拟器运行检查
+## 测试范围
 
-以下为真实 UI 操作以及只读 SQLite 核对的结果，不是仅查看源码后推断。使用独立 QA 笔记验证增删改，测试后删除该 QA 笔记；用户原有三条笔记的全部字段保持不变。
-
-| 编号 | 检查 | 结果 |
-| --- | --- | --- |
-| 1 | User-created notes persisted in SQLite | PASS |
-| 2 | Notes survive process restart | PASS |
-| 3 | Body-only search | PASS |
-| 4 | Category filter | PASS |
-| 5 | Search AND category | PASS |
-| 6 | Body search in other category | PASS |
-| 7 | Creation time ordering | PASS |
-| 8 | Modification time ordering | PASS |
-| 9 | Title sort contains all notes | PASS |
-| 10 | Sort persists after restart | PASS |
-| 11 | Empty note rejected | PASS |
-| 12 | New note saved | PASS |
-| 13 | Literal percent and underscore search | PASS |
-| 14 | Quote search is safe | PASS |
-| 15 | Edit preserves created and updates modified | PASS |
-| 16 | Edited category persisted | PASS |
-| 17 | Delete cancellation | PASS |
-| 18 | Confirmed deletion | PASS |
-| 19 | Theme persists after restart | PASS |
-| 20 | Original user notes unchanged | PASS |
-| 21 | Final APK retains original notes | PASS |
-| 22 | Final APK body search | PASS |
-| 23 | Final APK category filter | PASS |
-| 24 | Final APK theme retained | PASS |
-
-机器可读记录：`runtime-results.json`。标题排序使用设备本地化排序规则；已展示三种排序页面，并比对创建／修改时间排序与原始数据库记录。
-
-## 验收范围
-
-用户标题搜索截图展示“周末”匹配“周末计划”。补充截图展示正文 SQLite 搜索、真正的学习分类筛选、分类与关键词组合无结果、编辑页、排序及主题切换。
-
-尚未专门执行的兼容性检查包括不同屏幕尺寸、旋转、原版本 2 安装升级夹具和未保存编辑对话框的所有分支；这些不作为已通过结果虚报。核心计分功能均有实现、运行或截图证据。
-
-APK SHA-256：`f69e338b9518e5ea9bfc5a0d9e73511d34ce036c01917ea9e2fad07720c53ec3`。APK 保留在本机，源码仓库排除 APK、local.properties、构建缓存与 Android Studio 自动生成的本机 JVM 设置。
+以上记录针对 API 37 模拟器。尚未单独测试不同屏幕尺寸、旋转、版本 2 数据库安装升级，以及未保存编辑提示的所有分支。数据库升级代码使用 `ALTER TABLE`，未删除旧表。

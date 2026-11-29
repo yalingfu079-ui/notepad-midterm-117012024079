@@ -1,18 +1,22 @@
-# 截图来源与对应功能
+# 截图说明
 
-用户于 2026-11-28 提供八张 Pixel 9a API 37 真实运行截图。仓库内保留裁去模拟器工具栏后的副本，原始文件不修改；没有更改笔记文字或页面内容。
+运行设备：Pixel 9a 模拟器，Android API 37。
 
-| 序号 | 图片 | 实际展示内容 |
-| --- | --- | --- |
-| 1 | [截图](../screenshots/user/01-user.png) | 列表及时间戳 |
-| 2 | [截图](../screenshots/user/02-user.png) | 标题搜索 周末 |
-| 3 | [截图](../screenshots/user/03-user.png) | 正文搜索 SQLite |
-| 4 | [截图](../screenshots/user/04-user.png) | 全文搜索 学习（不是分类筛选） |
-| 5 | [截图](../screenshots/user/05-user.png) | 编辑页面 |
-| 6 | [截图](../screenshots/user/06-user.png) | 排序菜单 |
-| 7 | [截图](../screenshots/user/07-user.png) | 主题菜单 |
-| 8 | [截图](../screenshots/user/08-user.png) | 深色主题 |
+README 使用模拟器页面截图展示各项功能。`screenshots/` 存放直接抓取的设备画面，分辨率为 1080 × 2424；`screenshots/user/` 保留 2026-11-28 拍摄的八张截图副本，裁去了模拟器工具栏。
 
-第 4 张是在搜索框输入“学习”，不能单独证明分类下拉筛选；最终补拍 `04-category.png` 作为真正的分类证据。部分早期截图有键盘、标题误输入或旧状态栏颜色，README 优先使用最终版设备直接抓屏；标题搜索使用用户第 2 张截图。
+| 文件 | 内容 |
+| --- | --- |
+| `01-list-light.png` | 浅色列表和时间戳 |
+| `user/02-user.png` | 标题搜索“周末” |
+| `03-search-content.png` | 正文搜索“SQLite” |
+| `04-category.png` | 下拉选择学习分类 |
+| `05-editor.png` | 标题、正文、分类及时间 |
+| `06-sort-menu.png` | 排序选项 |
+| `07-theme-menu.png` | 主题选项 |
+| `08-list-dark.png` | 深色列表 |
+| `09-no-results.png` | 分类与搜索组合无结果 |
+| `10-sort-created.png` | 创建时间排序 |
+| `11-sort-modified.png` | 修改时间排序 |
+| `12-sort-title.png` | 标题排序 |
 
-其余补图通过 `adb exec-out screencap -p` 从真实设备捕获，1080 × 2424 像素，不包含桌面工具栏。菜单图、列表图和编辑图均经过查看后加入 README。
+早期截图 `user/04-user.png` 展示的是搜索关键词“学习”。分类筛选对应 `04-category.png`，操作位置在分类下拉框。
